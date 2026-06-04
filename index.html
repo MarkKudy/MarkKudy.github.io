@@ -1,239 +1,241 @@
-/* ==========================================
-   RESET & VARIABILI MODERNE
-   ========================================== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --bg-main: #0b0f19;
-    --bg-card: rgba(255, 255, 255, 0.03);
-    --border-color: rgba(255, 255, 255, 0.08);
-    --text-primary: #f3f4f6;
-    --text-secondary: #9ca3af;
-    --accent: #6366f1;
-    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-    --font-sans: 'Inter', sans-serif;
-}
-
-body {
-    font-family: var(--font-sans);
-    color: var(--text-primary);
-    background-color: var(--bg-main);
-    line-height: 1.6;
-    overflow-x: hidden;
-}
-
-.container {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 24px;
-}
-
-/* ==========================================
-   HERO SECTION (Effetto minimal sfumato)
-   ========================================== */
-.hero {
-    padding: 120px 0 80px 0;
-    text-align: center;
-    position: relative;
-}
-
-/* Cerchio di luce soffusa sullo sfondo */
-.hero::before {
-    content: '';
-    position: absolute;
-    top: -10%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 400px;
-    height: 400px;
-    background: var(--accent);
-    opacity: 0.15;
-    filter: blur(100px);
-    pointer-events: none;
-}
-
-.profile-img img {
-    width: 130px;
-    height: 130px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 24px;
-    border: 2px solid var(--border-color);
-    padding: 6px;
-    transition: transform 0.4s ease;
-}
-
-.profile-img img:hover {
-    transform: rotate(5deg) scale(1.05);
-}
-
-.hero h1 {
-    font-size: 3rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 12px;
-    background: linear-gradient(to right, #ffffff, #9ca3af);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.hero .tagline {
-    font-size: 1.25rem;
-    font-weight: 600;
-    background: var(--accent-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 24px;
-}
-
-.hero .bio {
-    max-width: 580px;
-    margin: 0 auto 40px auto;
-    color: var(--text-secondary);
-    font-size: 1.1rem;
-}
-
-/* Bottone moderno con micro-animazione */
-.cta-btn {
-    display: inline-block;
-    background: var(--accent-gradient);
-    color: #ffffff;
-    padding: 14px 36px;
-    border-radius: 12px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.95rem;
-    letter-spacing: 0.02em;
-    box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.cta-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.6);
-}
-
-/* ==========================================
-   SKILLS SECTION (Effetto Glassmorphism)
-   ========================================== */
-.skills {
-    padding: 100px 0;
-}
-
-.skills h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    text-align: center;
-    margin-bottom: 48px;
-}
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-}
-
-.skill-box {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    padding: 40px 30px;
-    border-radius: 16px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    text-align: left;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.skill-box:hover {
-    transform: translateY(-6px);
-    border-color: rgba(99, 102, 241, 0.4);
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.skill-box h3 {
-    margin-bottom: 12px;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: #ffffff;
-}
-
-.skill-box p {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.6;
-}
-
-/* ==========================================
-   FOOTER SECTION
-   ========================================== */
-.footer {
-    border-top: 1px solid var(--border-color);
-    padding: 80px 0 40px 0;
-    text-align: center;
-}
-
-.footer h2 {
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
-
-.footer p {
-    color: var(--text-secondary);
-    margin-bottom: 32px;
-}
-
-.social-links {
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    margin-bottom: 48px;
-}
-
-.social-links a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
-    padding: 8px 16px;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    transition: all 0.2s ease;
-}
-
-.social-links a:hover {
-    color: #ffffff;
-    border-color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.05);
-}
-
-.copyright {
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.3) !important;
-}
-
-/* Responsive ottimizzato */
-@media (max-width: 640px) {
-    .hero h1 { font-size: 2.25rem; }
-    .hero { padding: 80px 0 40px 0; }
-    .skills { padding: 60px 0; }
-    .social-links { flex-direction: column; gap: 12px; }
-}
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Il tuo nome - Portfolio Personale</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts per un font moderno -->
+    
+    <!-- Google Fonts: Inter per una tipografia moderna -->
     <link href="https://googleapis.com" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           RESET & VARIABILI MODERNE
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent: #6366f1;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            background-color: var(--bg-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ==========================================
+           HERO SECTION (Effetto minimal sfumato)
+           ========================================== */
+        .hero {
+            padding: 120px 0 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Cerchio di luce soffusa sullo sfondo */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            opacity: 0.15;
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+        .profile-img img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 24px;
+            border: 2px solid var(--border-color);
+            padding: 6px;
+            transition: transform 0.4s ease;
+        }
+
+        .profile-img img:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .tagline {
+            font-size: 1.25rem;
+            font-weight: 600;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+        }
+
+        .hero .bio {
+            max-width: 580px;
+            margin: 0 auto 40px auto;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Bottone moderno con micro-animazione */
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent-gradient);
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.6);
+        }
+
+        /* ==========================================
+           SKILLS SECTION (Effetto Glassmorphism)
+           ========================================== */
+        .skills {
+            padding: 100px 0;
+        }
+
+        .skills h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px 30px;
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-box:hover {
+            transform: translateY(-6px);
+            border-color: rgba(99, 102, 241, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .skill-box h3 {
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .skill-box p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           FOOTER SECTION
+           ========================================== */
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 80px 0 40px 0;
+            text-align: center;
+        }
+
+        .footer h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .footer p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .social-links a:hover {
+            color: #ffffff;
+            border-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.3) !important;
+        }
+
+        /* Responsive ottimizzato */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 2.25rem; }
+            .hero { padding: 80px 0 40px 0; }
+            .skills { padding: 60px 0; }
+            .social-links { flex-direction: column; gap: 12px; }
+        }
+    </style>
 </head>
 <body>
 
@@ -241,7 +243,8 @@ body {
     <header class="hero">
         <div class="container">
             <div class="profile-img">
-                <img src="tua-foto.jpg" alt="La tua foto">
+                <!-- Sostituisci "tua-foto.jpg" con il link o il nome della tua vera immagine -->
+                <img src="https://placeholder.com" alt="La tua foto">
             </div>
             <h1>Ciao, sono [Tuo Nome]</h1>
             <p class="tagline">[Tua Professione, es. Web Developer & Designer]</p>
@@ -257,15 +260,15 @@ body {
             <div class="skills-grid">
                 <div class="skill-box">
                     <h3>[Skill 1, es. Sviluppo Web]</h3>
-                    <p>Descrizione breve della competenza e delle tecnologie utilizzate.</p>
+                    <p>Descrizione breve della competenza e delle tecnologie utilizzate per lo sviluppo dei progetti.</p>
                 </div>
                 <div class="skill-box">
                     <h3>[Skill 2, es. UI/UX Design]</h3>
-                    <p>Descrizione breve della competenza e dell'approccio al design.</p>
+                    <p>Descrizione breve della competenza e dell'approccio grafico focalizzato sull'esperienza utente.</p>
                 </div>
                 <div class="skill-box">
                     <h3>[Skill 3, es. SEO & Marketing]</h3>
-                    <p>Descrizione breve dei risultati e del valore che porti.</p>
+                    <p>Descrizione breve dei risultati, del posizionamento online e del valore concreto che porti.</p>
                 </div>
             </div>
         </div>
@@ -275,7 +278,7 @@ body {
     <footer class="footer">
         <div class="container">
             <h2>Parliamo del tuo prossimo progetto!</h2>
-            <p>Puoi trovarmi qui:</p>
+            <p>Puoi trovarmi anche sui miei canali social:</p>
             <div class="social-links">
                 <a href="[Link LinkedIn]" target="_blank">LinkedIn</a>
                 <a href="[Link GitHub]" target="_blank">GitHub</a>
