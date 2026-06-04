@@ -1,536 +1,205 @@
+/* Reset di base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #333333;
+    line-height: 1.6;
+    background-color: #f9fafb;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+/* Hero Section */
+.hero {
+    padding: 100px 0 80px 0;
+    background-color: #ffffff;
+}
+
+.profile-img img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #111827;
+}
+
+.hero .tagline {
+    font-size: 1.25rem;
+    color: #6366f1;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.hero .bio {
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    color: #4b5563;
+    font-size: 1.1rem;
+}
+
+.cta-btn {
+    display: inline-block;
+    background-color: #6366f1;
+    color: #ffffff;
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.cta-btn:hover {
+    background-color: #4f46e5;
+}
+
+/* Skills Section */
+.skills {
+    padding: 80px 0;
+}
+
+.skills h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #111827;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.skill-box {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.skill-box h3 {
+    margin-bottom: 15px;
+    color: #111827;
+    font-size: 1.25rem;
+}
+
+.skill-box p {
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+/* Footer Section */
+.footer {
+    background-color: #1f2937;
+    color: #ffffff;
+    padding: 60px 0;
+}
+
+.footer h2 {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.footer p {
+    color: #d1d5db;
+    margin-bottom: 30px;
+}
+
+.social-links a {
+    color: #ffffff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #6366f1;
+}
+
+.copyright {
+    margin-top: 40px;
+    font-size: 0.85rem;
+    color: #9ca3af;
+}
+
+
 <!DOCTYPE html>
 <html lang="it">
-<!doctype html>
-<html lang="it" data-bs-theme="auto">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Esempio Carousel · Bootstrap v5.3</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        /* Stili personalizzati per l'esempio Carousel */
-        body {
-            padding-top: 3rem;
-            padding-bottom: 3rem;
-            background-color: #000000;
-            color: white;
-        }
-
-        .navbar {
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-
-        @media (min-width: 768px) {
-            .custom-search-form {
-                position: absolute;
-                left: 50%;
-                transform: translateX(-50%);
-                width: 350px;
-            }
-        }
-
-        .rounded-pill-custom {
-            border-radius: 50px !important;
-            background-color: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: white !important;
-            padding-left: 1.2rem;
-        }
-
-        .rounded-pill-custom:focus {
-            background-color: rgba(255,255,255,0.15);
-            box-shadow: none;
-            border-color: white;
-        }
-
-        .btn-search-white {
-            border-radius: 50px !important;
-            background-color: white;
-            color: black;
-            border: 1px solid white;
-            font-weight: 600;
-            margin-left: -10px; /* Effetto sovrapposizione moderno */
-            transition: 0.3s;
-            z-index: 5;
-        }
-
-        .btn-search-white:hover {
-            background-color: #ddd;
-            transform: scale(1.05);
-        }
-
-
-        .btn-primary {
-            background-color: #000000 !important;
-            border-color: #ffffff !important;
-            color: #ffffff !important;
-            transition: 0.3s;
-        }
-
-
-
-        .btn-primary:hover {
-            background-color: #ffffff !important;
-            color: #000000 !important;
-        }
-
-        /* Contenitore della ricerca centrato (opzionale, per la navbar) */
-@media (min-width: 768px) {
-    .custom-search-form {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 350px;
-    }
-}
-
-
-.search-wrapper {
-    position: relative;
-    width: 100%;
-    display: flex;
-    align-items: center;
-}
-
-
-.search-input {
-    border-radius: 50px !important;
-    background-color: rgba(255, 255, 255, 0.1) !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    color: white !important;
-    padding-left: 1.2rem !important;
-    padding-right: 90px !important; /* Spazio per non sovrapporre testo e pulsante */
-    height: 42px;
-    z-index: 1;
-}
-
-.search-input:focus {
-    background-color: rgba(255, 255, 255, 0.15) !important;
-    border-color: white !important;
-    box-shadow: none !important;
-}
-
-.search-input::placeholder {
-    color: rgba(255, 255, 255, 0.4);
-}
-
-
-.btn-search-inside {
-    position: absolute;
-    right: 5px;
-    top: 5px;
-    bottom: 5px;
-    background-color: white !important;
-    color: black !important;
-    border: none !important;
-    border-radius: 50px !important;
-    padding: 0 20px !important;
-    font-weight: 600;
-    font-size: 0.85rem;
-    z-index: 5;
-    transition: 0.3s ease;
-}
-
-.btn-search-inside:hover {
-    background-color: #ddd !important;
-    transform: scale(1.03);
-}
-
-        .carousel {
-            margin-bottom: 4rem;
-        }
-
-
-        a {
-            color: white; /* Colore verde */
-            text-decoration: none; /* Rimuove sottolineatura */
-        }
-
-        .carousel-caption {
-            bottom: 3rem;
-            z-index: 10;
-        }
-
-        .carousel-item {
-            height: 32rem;
-        }
-
-        .marketing .col-lg-4 {
-            margin-bottom: 1.5rem;
-            text-align: center;
-        }
-
-        .marketing .col-lg-4 p {
-            margin-right: .75rem;
-            margin-left: .75rem;
-        }
-
-        .featurette-divider {
-            margin: 5rem 0;
-        }
-
-        .featurette-heading {
-            letter-spacing: -.05rem;
-        }
-
-        @media (min-width: 40em) {
-            .carousel-caption p {
-                margin-bottom: 1.25rem;
-                font-size: 1.25rem;
-                line-height: 1.4;
-            }
-            .featurette-heading {
-                font-size: 50px;
-            }
-        }
-
-
-
-.btn-primary {
-    background-color: transparent !important;
-    border: 2px solid #ffffff !important;
-    color: #ffffff !important;
-    transition: all 0.3s ease;
-}
-
-.btn-primary:hover {
-    background-color: #ffffff !important;
-    color: #000000 !important;
-}
-
-
-.rounded-pill-custom::placeholder {
-    color: rgba(255, 255, 255, 0.4) !important; /* Più chiaro (40% opacità) */
-    font-size: 0.9rem;
-}
-
-
-
-    .btn-logout {
-        display: inline-block;
-        color: #ff3131;
-        text-decoration: none;
-        text-transform: uppercase;
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 1.5px;
-
-        border: 1.5px solid #ff3131;
-        border-radius: 50px;
-        padding: 8px 20px;
-
-        background: transparent;
-        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-        cursor: pointer;
-    }
-
-
-    .btn-logout:hover {
-        background-color: #ff3131;
-        color: #ffffff;
-        box-shadow: 0 0 15px rgba(255, 49, 49, 0.6);
-        transform: translateY(-2px);
-    }
-
-
-    .btn-logout:active {
-        transform: scale(0.95);
-    }
-
-
-        /* Styling del Footer Premium */
-        .site-footer {
-            background-color: #0a0a0a;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 60px 0 30px 0;
-            font-size: 0.9rem;
-        }
-
-        .footer-title {
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            margin-bottom: 20px;
-            color: #ffffff;
-            text-transform: uppercase;
-        }
-
-        .footer-links li {
-            margin-bottom: 10px;
-        }
-
-        .footer-links a {
-            color: rgba(255, 255, 255, 0.6);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .footer-links a:hover {
-            color: #ffffff;
-        }
-
-        /* Anteprime Metodi di Pagamento */
-        .payment-methods img {
-            width: 45px;
-            height: auto;
-            margin-left: 10px;
-            filter: grayscale(20%) opacity(80%);
-            transition: all 0.3s ease;
-        }
-
-        .payment-methods img:hover {
-            filter: grayscale(0%) opacity(100%);
-            transform: translateY(-2px);
-        }
-
-        /* Pulsante Torna Su */
-        .btn-back-to-top {
-            display: inline-block;
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 0.85rem;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 50px;
-            padding: 6px 15px;
-            margin-top: 10px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-back-to-top:hover {
-            background-color: #ffffff;
-            color: #000000;
-            border-color: #ffffff;
-        }
-
-        /* Allineamento icone su mobile */
-        @media (max-width: 767px) {
-            .payment-methods {
-                text-align: center;
-                margin-top: 15px;
-            }
-            .payment-methods img {
-                margin: 0 5px;
-            }
-            .btn-back-to-top {
-                margin-top: 20px;
-            }
-        }
-
-        @media (min-width: 62em) {
-            .featurette-heading {
-                margin-top: 7rem;
-
-            }
-        }
-
-
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il tuo nome - Portfolio Personale</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts per un font moderno -->
+    <link href="https://googleapis.com" rel="stylesheet">
 </head>
 <body>
 
-<header>
-    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">
-                <img src="images/home%20button%20logo.png" alt="Logo Bike Store" width="60" height="auto" class="d-inline-block align-text-top">
-            </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarCollapse">
-              <ul class="navbar-nav me-auto mb-2 mb-md-0">
-                  <li class="nav-item"><a class="nav-link" href="bootstrap.php">Home</a></li>
-                  <li class="nav-item"><a class="nav-link" href="carrello.php">Carrello</a></li>
-                  <li class="nav-item"><a class="nav-link" href="site.php">Bici</a></li>
-              </ul>
-                <form class="d-flex custom-search-form" action="bootstrap.html" method="GET">
-                    <div class="search-wrapper">
-                        <input name="q" class="form-control search-input" type="search"
-                               placeholder="Cerca il tuo modello..."
-                               value="<?php echo htmlspecialchars($search); ?>">
-                        <button class="btn btn-search-inside" type="submit">Cerca</button>
-                    </div>
-                </form>
-
-                <div class="user-zone">
-                    <span class="user-name">Ciao, <b><?php echo $_SESSION['username']; ?></b></span>
-                    &nbsp;&nbsp;
-                    <a href="logout.php" class="btn-logout">Log Out</a>
-                </div>
-
+    <!-- Header / Sezione Principale -->
+    <header class="hero">
+        <div class="container">
+            <div class="profile-img">
+                <img src="tua-foto.jpg" alt="La tua foto">
             </div>
+            <h1>Ciao, sono [Tuo Nome]</h1>
+            <p class="tagline">[Tua Professione, es. Web Developer & Designer]</p>
+            <p class="bio">Breve descrizione di chi sei e di cosa ti occupi. Aiuto i brand a crescere creando esperienze digitali uniche.</p>
+            <a href="mailto:tua.email@esempio.com" class="cta-btn">Contattami</a>
         </div>
-    </nav>
-</header>
+    </header>
 
-<main>
-
-    <div id="myCarousel" class="carousel slide mb-6" data-bs-ride="carousel">
-        <div class="carousel-indicators">
-            <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
-            <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-            <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        </div>
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <img src="images/duderiding.jpg" class="d-block w-100" alt="Descrizione immagine" style="object-fit: cover; height: 32rem;">
-                <div class="container">
-                    <div class="carousel-caption text-start">
-                        <h1>La nostra storia</h1>
-                        <p>La nostra Passione, il nostro Kaizen.</p>
-                        <p><a class="btn btn-lg btn-primary" href="#">Scopri di più</a></p>
-                    </div>
+    <!-- Sezione Competenze -->
+    <section class="skills">
+        <div class="container">
+            <h2>Cosa faccio</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>[Skill 1, es. Sviluppo Web]</h3>
+                    <p>Descrizione breve della competenza e delle tecnologie utilizzate.</p>
                 </div>
-            </div>
-            <div class="carousel-item active">
-                <img src="images/ortovox-pro-nauders-dsc7510.png" class="d-block w-100" alt="Descrizione immagine" style="object-fit: cover; height: 32rem;">
-                <div class="container">
-                    <div class="carousel-caption">
-                        <h1>Noleggia una bici.</h1>
-                        <p>Vivi un'esperienza unica.</p>
-                        <p><a class="btn btn-lg btn-primary" href="#">Scopri di più</a></p>
-                    </div>
+                <div class="skill-box">
+                    <h3>[Skill 2, es. UI/UX Design]</h3>
+                    <p>Descrizione breve della competenza e dell'approccio al design.</p>
+                </div>
+                <div class="skill-box">
+                    <h3>[Skill 3, es. SEO & Marketing]</h3>
+                    <p>Descrizione breve dei risultati e del valore che porti.</p>
                 </div>
             </div>
         </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Precedente</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Successivo</span>
-        </button>
-    </div>
+    </section>
 
-    <div class="container marketing">
-        <div class="row">
-
+    <!-- Footer / Contatti -->
+    <footer class="footer">
+        <div class="container">
+            <h2>Parliamo del tuo prossimo progetto!</h2>
+            <p>Puoi trovarmi qui:</p>
+            <div class="social-links">
+                <a href="[Link LinkedIn]" target="_blank">LinkedIn</a>
+                <a href="[Link GitHub]" target="_blank">GitHub</a>
+                <a href="[Link Instagram]" target="_blank">Instagram</a>
+            </div>
+            <p class="copyright">&copy; 2026 [Tuo Nome]. Tutti i diritti riservati.</p>
         </div>
-
-     <br>
-        <br>
-
-        <br>
-
-
-        <div class="row featurette">
-
-            <div class="col-md-5">
-                <br>
-                <br>
-                <br>
-                <img src="images/prototype.png" class="d-block w-100" alt="Descrizione immagine" style="object-fit: cover; height: 32rem;">
-            </div>
-            <div class="col-md-7">
-                <h2 class="featurette-heading fw-normal lh-1">BENVENUTO...<span class="text-body-secondary">  Non te ne pentirai...</span></h2>
-                <p class="lead">Benvenuto in un mondo dove la passione per le due ruote si fonde con l'esclusività assoluta: la nostra boutique è il santuario dei ciclisti più esigenti, un luogo dove ogni telaio racconta una storia di perfezione tecnica e cura artigianale. Non vendiamo semplici biciclette, ma vere e proprie opere d'arte ingegneristica, selezionate accuratamente tra le serie limitate più ricercate e le personalizzazioni più audaci del panorama internazionale. Dalle linee aerodinamiche dei prototipi in carbonio alla nobiltà senza tempo del titanio lavorato a mano, ogni componente è scelto per offrirti un'esperienza di guida sublime, capace
-                    di trasformare ogni chilometro in un'emozione irripetibile e ogni salita in
-                    una sfida vinta con stile inconfondibile.
-                    .</p>
-            </div>
-
-
-        <hr class="featurette-divider">
-
-        <div class="row featurette">
-            <div class="col-md-7">
-                <h2 class="featurette-heading fw-normal lh-1">GODITI UN'ESPERIENZA UNICA...<span class="text-body-secondary">Ti lascerà a bocca aperta...</span></h2>
-                <p class="lead">Dimentica il traffico, il rumore dei motori e la frenesia della città. Salire in sella a una delle nostre bici significa riprendersi il proprio tempo. Immagina di percorrere sentieri che costeggiano panorami incredibili, di sentire il vento sul viso mentre scendi lungo un crinale o di scoprire angoli nascosti della nostra terra che nessuna auto potrà mai raggiungere. Che tu sia un atleta in cerca di una sfida tecnica o una famiglia desiderosa di una scampagnata rilassante,
-                    ti offriamo l’emozione pura della scoperta..</p>
-            </div>
-            <div class="col-md-5">
-                <br>
-                <br>
-                <br>
-                <img src="images/mtb-or-emtb-main.jpg" class="d-block w-100" alt="Descrizione immagine" style="object-fit: cover; height: 32rem;">
-            </div>
-        </div>
-
-        <hr class="featurette-divider">
-
-
-
-
-
-        <div class="row featurette">
-
-            <div class="col-md-5">
-                <br>
-                <br>
-                <br>
-                <img src="images/Canyon-SpectralON-CFR-pack-shot.jpg" class="d-block w-100" alt="Descrizione immagine" style="object-fit: cover; height: 32rem;">
-            </div>
-            <div class="col-md-7">
-                <h2 class="featurette-heading fw-normal lh-1">SCIEGLI UNA BICI...<span class="text-body-secondary">Un vasto catalogo a portata di click...</span></h2>
-                <p class="lead">Scegli tra varie tipologie di bici, scopri il modo più semplice e divertente per muoverti in libertà. Offriamo soluzioni adatte a ogni esigenza, dalle city bike alle mountain bike, fino alle e-bike di ultima generazione. Che tu voglia esplorare la natura o spostarti in città,
-                    le nostre bici ti grantiscono qualità, comfort e flessibilità.</p>
-            </div>
-
-
-
-
-
-
-        </div>
-
-
-
-    </div>
-</main>
-
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<footer class="site-footer mt-5">
-    <div class="container-fluid px-5">
-        <div class="row g-4 justify-content-between">
-
-            <div class="col-md-4">
-                <h5 class="footer-title">CONTATTI</h5>
-                <ul class="list-unstyled footer-links">
-                    <li><span class="text-secondary">Email:</span> <a href="mailto:supporto@bikestore.it">supporto@bikestore.it</a></li>
-                    <li><span class="text-secondary">Telefono:</span> <a href="tel:+39012345678">+39 012 345 678</a></li>
-                    <li><span class="text-secondary">Orari:</span> Lun - Ven | 9:00 - 18:00</li>
-                </ul>
-            </div>
-
-            <div class="col-md-3">
-                <h5 class="footer-title">LEGALE</h5>
-                <ul class="list-unstyled footer-links">
-                    <li><a href="privacy.php">Privacy Policy</a></li>
-                    <li><a href="cookie.php">Cookie Policy</a></li>
-                    <li><a href="termini.php">Termini e Condizioni</a></li>
-                </ul>
-            </div>
-
-            <div class="col-md-4 text-md-end">
-                <h5 class="footer-title">METODI DI PAGAMENTO ACCOLATI</h5>
-                <div class="payment-methods mb-3">
-                    <img src="https://raw.githubusercontent.com/aaronfagan/svg-credit-card-payment-icons/master/flat/visa.svg" alt="Visa" title="Visa">
-                    <img src="https://raw.githubusercontent.com/aaronfagan/svg-credit-card-payment-icons/master/flat/mastercard.svg" alt="Mastercard" title="Mastercard">
-                    <img src="https://raw.githubusercontent.com/aaronfagan/svg-credit-card-payment-icons/master/flat/paypal.svg" alt="PayPal" title="PayPal">
-                    <img src="https://raw.githubusercontent.com/aaronfagan/svg-credit-card-payment-icons/master/flat/maestro.svg" alt="Maestro" title="Maestro">
-                </div>
-                <a href="#" class="btn-back-to-top">Torna su ↑</a>
-            </div>
-
-        </div>
-
-        <div class="row mt-5 pt-4 border-top border-secondary text-center text-md-start">
-            <div class="col-md-6">
-                <p class="mb-0 text-secondary">&copy; 2026 Canyon Unofficial Site &middot; Mark Kudiyev</p>
-            </div>
-            <div class="col-md-6 text-md-end">
-                <p class="mb-0 text-secondary small">Tutti i marchi registrati appartengono ai rispettivi proprietari.</p>
-            </div>
-        </div>
-    </div>
-</footer>
+    </footer>
 
 </body>
 </html>
